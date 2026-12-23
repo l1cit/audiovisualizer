@@ -99,7 +99,7 @@ analyzer.getByteFrequencyData(data);
 
     // waveform
     //analyzer.getByteTimeDomainData(data);
-
+ 
     ctx.clearRect(0, 0, canvas.width, canvas.height); // clear any other rectangles
 
     const barWidth = canvas.width / data.length; // define a bar width
@@ -111,6 +111,7 @@ analyzer.getByteFrequencyData(data);
         
         // LATER CHALLENGE: SET HEIGHT WITH MANIPULATING I VALUES
         // shrinks based on how far down the array i is, therefore based on frequency
+        // idea for later: more complicated manipulation of the array values
         const height = data[i] * (1 - i / (data.length * 2));
 
         // RAINBOW COLORS!!!
@@ -135,3 +136,4 @@ analyzer.getByteFrequencyData(data);
     </script>
 </body>
 </html>
+                                                               
