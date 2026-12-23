@@ -59,11 +59,11 @@ audio.onplay = () => { // upon playing the song
 function drawCircle() {
 
 // do nothing as long as box is not checked
-if (!document.getElementById("circular").checked) {
+if (document.getElementById("circular").checked == false) {
 
     return;
 }
-
+                                                                          
 ctx.clearRect(0, 0, canvas.width, canvas.height);
 
 for (let i = 0; i < data.length; i++) {
@@ -104,7 +104,7 @@ analyzer.getByteFrequencyData(data);
 
     const barWidth = canvas.width / data.length; // define a bar width
                  
-    // CHANGES COLOR!
+    // CHANGES COLOR!      
     ctx.fillStyle = "purple";
 
     for (let i = 0; i < data.length; i++) { // loop through all frequencies in our data
