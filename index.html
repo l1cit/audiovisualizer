@@ -7,7 +7,8 @@
 <body>
     <input type="file" id="file" accept="audio/*">
     <audio id="audio" controls></audio>
-    <canvas id="canvas" width="800" height="300"></canvas>
+    <input type="checkbox" id="circular"> Circular
+    <canvas id="canvas" width="1000" height="500"></canvas>
 
     <script>
         // javascript goes here later!
@@ -53,6 +54,43 @@ audio.onplay = () => { // upon playing the song
 // test rectangle:
 //ctx.fillRect(0,0,50,100);
 
+
+// toggleable circle thingaling
+function drawCircle() {
+
+// do nothing as long as box is not checked
+if (!document.getElementById("circular").checked) {
+
+    return;
+}
+
+ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+for (let i = 0; i < data.length; i++) {
+    // point of circle
+    const angle = i / data.length * Math.PI * 2;
+    const x = Math.cos(angle);
+    const y = Math.sin(angle);
+    const end = 60 + data[i] / 3
+
+    // idk ignore for now
+    //ctx.strokeStyle = `hsl(${i / data.length * 360 + 5}, 80%, 60%)`;
+
+    ctx.beginPath();
+    // start on edge
+    ctx.moveTo(400 + x * 60, 150 + y * 60);
+    // go outward
+    ctx.lineTo(400 + x * end, 150 + y * end);
+    // draw it
+    ctx.stroke();
+                           
+
+}
+} // end of drawCircle
+   
+
+
+
 // actual visualizer draw thing
 function draw() { // define a function called 'draw'
 
@@ -65,7 +103,7 @@ analyzer.getByteFrequencyData(data);
     ctx.clearRect(0, 0, canvas.width, canvas.height); // clear any other rectangles
 
     const barWidth = canvas.width / data.length; // define a bar width
-
+                 
     // CHANGES COLOR!
     ctx.fillStyle = "purple";
 
@@ -85,6 +123,9 @@ analyzer.getByteFrequencyData(data);
             height
         ); // create one bar!
     }
+
+    //activate circle
+    drawCircle();
 
     // ACTUALLY DRAWS STUFF DO NOT DELETE!!!!
     requestAnimationFrame(draw);
