@@ -71,16 +71,16 @@ for (let i = 0; i < data.length; i++) {
     const angle = i / data.length * Math.PI * 2;
     const x = Math.cos(angle);
     const y = Math.sin(angle);
-    const end = 60 + data[i] / 3
+    const end = 60 + data[i] / 2
 
-    // idk ignore for now
-    //ctx.strokeStyle = `hsl(${i / data.length * 360 + 5}, 80%, 60%)`;
+    // style
+    ctx.strokeStyle = `hsl(${i / data.length * 360 + 5}, 80%, 60%)`;
 
     ctx.beginPath();
     // start on edge
-    ctx.moveTo(400 + x * 60, 150 + y * 60);
+    ctx.moveTo(500 + x * 60, 250 + y * 60);
     // go outward
-    ctx.lineTo(400 + x * end, 150 + y * end);
+    ctx.lineTo(500 + x * end, 250 + y * end);
     // draw it
     ctx.stroke();
                            
